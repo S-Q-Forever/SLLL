@@ -1,0 +1,46 @@
+{
+  "de_test.jsonl": {
+    "bytes": 1303468,
+    "sha256": "530a6ddb764900096c61affad1bf50e3f1c3ebf553496fe4beee45fcfb908c40"
+  },
+  "de_train.jsonl": {
+    "bytes": 12980645,
+    "sha256": "dcc49262b46de0be94432d4d08c93d1ee5f6a9858b2fe887e6e95bdd55b3fa59"
+  },
+  "de_valid.jsonl": {
+    "bytes": 1303106,
+    "sha256": "9b63d1078220541c4037991084e13d2abb901e62034d984180629c052b61c01a"
+  },
+  "dog_test.jsonl": {
+    "bytes": 562549,
+    "sha256": "18f678baa5446d8883463889cf56037925b91b30329f852a817cfdf6ecef910d"
+  },
+  "dog_train.jsonl": {
+    "bytes": 13901285,
+    "sha256": "4de513e47b78318966c292d062166ad9be7805b1b5319f33220169cbd1dd57df"
+  },
+  "dog_val.jsonl": {
+    "bytes": 532033,
+    "sha256": "0c031736714d44ede0ccc75a2834b6c4424cfcb40d0dc04e50dad6d66acc950e"
+  },
+  "en_test.jsonl": {
+    "bytes": 1373337,
+    "sha256": "2be3ab9d5761c98c428a6d65f197169457b0fd644cc2d66f9dab7e9457f3c179"
+  },
+  "en_train.jsonl": {
+    "bytes": 13718751,
+    "sha256": "e3d5e78c433d56c24160a95f0764c8f288a10d0ac54dfe6dc68fc7448c8845ff"
+  },
+  "en_valid.jsonl": {
+    "bytes": 1372275,
+    "sha256": "7d81bcddd44fead3457c1f41c7d6bf74db18b9db7ce4ebbb6d4c62a2dce03e3c"
+  },
+  "de_bpe8192.json": {
+    "bytes": 559520,
+    "sha256": "65bf12c691904ef9890a112eabaaecee8cc8316038597d1962e3844992762214"
+  },
+  "en_bpe8192.json": {
+    "bytes": 553962,
+    "sha256": "8880e8e525837260860bf98730883a3e221eac54371ae66e843a32c5ae3384ad"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "frozen_utc": "2026-12-15T01:58:13.790093+00:00",
+  "user_authorization": "允许：预训练语言识别器仅在本地清洗语料；参数、表示、标签不进入V51训练",
+  "classifier": {
+    "name": "fastText lid.176.bin",
+    "sha256": "7e69ec5451bc261cc7844e49e4792a85d7f09c06789ec800fc4a44aec362764e",
+    "source": "https://fasttext.cc/docs/en/language-identification.html",
+    "license": "CC BY-SA 3.0",
+    "runtime": "fasttext-wheel==0.9.2 in isolated project-local directory"
+  },
+  "document_gate": {
+    "top1_label": "expected own language",
+    "minimum_raw_score": 0.9,
+    "input": "entire first representative unsplit article, NFC and whitespace canonicalized for LID only; no application-side truncation",
+    "effect": "Reject all sentences whose original representative document fails; preserve original normalized-full-document aliases and heldout flags"
+  },
+  "sentence_gate": {
+    "top1_label": "expected own language",
+    "minimum_raw_score": 0.95,
+    "input": "original cleaned sentence before BPE, NFC and whitespace canonicalized for LID only"
+  },
+  "score_limit": "Raw classifier scores, not calibrated probabilities or a purity certificate; tiny fastText epsilon above 1 is retained",
+  "selection": "Keep smallest original independent normalized-content ranks passing both gates; inherited cross-partition duplicates remain excluded even if later filtering could remove one occurrence",
+  "targets": {
+    "train": 10000000,
+    "valid": 5000,
+    "test": 5000
+  },
+  "remaining_pool": "Stop each rank scan after enough accepted rows. Unscanned candidates are not declared classified or counted as accepted.",
+  "tokenizer": "Refit independent own-training BPE8192 from scratch; preserve original NFC/ByteLevel/min_frequency2/specials/token cap250",
+  "evaluation": "Existing single-language grammar exclusion lists and ability protocol unchanged; no model/test scores used to set filtering thresholds",
+  "quality_samples": {
+    "first_train_rows": 64,
+    "additional_uniform_rows": 64,
+    "seeds": {
+      "en": 2026121501,
+      "de": 2026121502
+    },
+    "review": "model-assisted textual quality inspection, not human annotation"
+  },
+  "training_boundary": {
+    "V51_weights_random_initialization": true,
+    "parallel_or_synthetic_parallel_text_added": false,
+    "LID_model_or_scores_or_labels_in_training_input": false,
+    "pipeline_uses_external_pretrained_information_for_selection": true
+  },
+  "source_hashes": {
+    "research/prepare_lid_corpora.py": "eb37bbcea71145470a7cac95f30de58a9ec796650e9d0fdf840ac25a914f9c04",
+    "research/prepare_scale_corpora.py": "f61a559a6757dd31ca458af9b98dd0697f0acd4567650130f53a21df720b54f2",
+    "research/prepare_original_corpora.py": "51088c1b61d2c54cde4eb3439bc55ca048f2e9b8d91682cf90c73ab052b1c967",
+    "scripts/train_v51.py": "adb3e3c45f9ed47a56b1fcc3631866ef8e237ca386a722312535ed338ee9a70f",
+    "slll/model_v51.py": "0d9727343e11c6ca8496c7ec02e48a15ee6e25267491381257503eefa85ee0fe"
+  }
+}

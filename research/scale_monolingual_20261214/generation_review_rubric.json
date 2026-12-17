@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "specified_before_scaled_model_training": true,
+  "parent_protocol_sha256": "e506d0e2810f031135c69ee766948c40d29370f396549679935ab00cc5b390da",
+  "purpose": "Operational notes for the already fixed model-assisted qualitative review; no change to thresholds, sample selection, architecture or training.",
+  "annotation_unit": "Each fixed source row and decoding route; record coherent_grammatical, visible_facts_preserved, loop_or_unfinished and a short concrete reason.",
+  "coherence": "Output must be grammatical and internally coherent for the source's discourse type. A well-formed news headline or fragment may remain a headline/fragment when the original source has that form; do not require an invented finite clause. Severe agreement/word-order failures, broken word fragments, incoherent substitution or unfinished output fail.",
+  "visible_fidelity": "Judge only facts actually available in the masked input. Preserve unmasked participants, polarity, quantities and semantic relations. A missing participant name/date/detail may have multiple plausible completions; do not require the inaccessible unique reference. A contradictory assertion, unrelated new proposition or loss of a visible main fact fails. Partial BPE pieces are evidence fragments, not permission to assume the full hidden word.",
+  "termination": "EOS alone does not prove coherence. Decoder length limits, visibly unfinished continuations and pathological repetition count as loop_or_unfinished; normal lexical repetition is not automatically a loop.",
+  "literal_metrics": "SequenceMatcher retention and exact masked-word recovery are auxiliary diagnostics only. They neither establish semantic fidelity nor replace record-level review.",
+  "reviewer_identity": "Assistant/model-assisted judgments, explicitly not human annotation or independent external certification. No external pretrained evaluator weights are downloaded or used in training.",
+  "reporting": "Keep every requested row, each route and each failure. Do not silently replace difficult examples or score only the best generation. Separate source truncation/UNK and evaluation failures from semantic judgments."
+}

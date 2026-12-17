@@ -1,0 +1,9 @@
+# Experiment manifests hash exact file bytes, including original line endings.
+* text=auto
+*.py -text diff=python
+*.json -text
+research/vendor/vecmap/LICENSE.txt -text
+*.md text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+requirements.txt text eol=lf

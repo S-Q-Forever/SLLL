@@ -1,0 +1,42 @@
+{
+  "rest": [
+    "The dog is resting.",
+    "The dog is taking a break.",
+    "The dog is relaxing quietly."
+  ],
+  "alerting to sounds": [
+    "The dog is reacting to a sound.",
+    "A noise has caught the dog's attention.",
+    "The dog is alert after hearing something."
+  ],
+  "seeking attention": [
+    "The dog is seeking attention.",
+    "The dog wants someone to notice it.",
+    "The dog is trying to get a person's attention."
+  ],
+  "playing with human": [
+    "The dog is playing with a person.",
+    "A person and the dog are playing together.",
+    "The dog is having fun with a human."
+  ],
+  "playing with other animals": [
+    "The dog is playing with another animal.",
+    "The dog and another animal are playing together.",
+    "The dog is having fun with other animals."
+  ],
+  "playing with toy": [
+    "The dog is playing with a toy.",
+    "A toy is the focus of the dog's play.",
+    "The dog is amusing itself with a toy."
+  ],
+  "begging for food": [
+    "The dog is begging for food.",
+    "The dog is asking for something to eat.",
+    "The dog wants someone to give it food."
+  ],
+  "taking shower": [
+    "The dog is having a bath.",
+    "Someone is washing the dog.",
+    "The dog is taking a shower."
+  ]
+}

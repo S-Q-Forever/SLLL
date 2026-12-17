@@ -1,0 +1,482 @@
+{
+  "recorded": "2026-12-15T21:13:07+08:00",
+  "max_full_passes": 5,
+  "step_limit": 781250,
+  "steps_per_pass": 156250,
+  "per_language_batch": 64,
+  "per_language_rows": 10000000,
+  "training": "Original V51 from seed 42. Both independent monolingual batches at every update. One continuous OneCycle schedule with exact resume at pass boundaries.",
+  "evaluation": "Both dev checks each completed pass. Both qualitative reviews required before one final holdout. Translation only on a joint pass of both final gates. Failure on final is terminal for this holdout.",
+  "translation": "Generate all 1012 per direction independently. Read reference after generation. Semantic review of the same 100 preselected IDs per direction. No translation results used for selection or training.",
+  "semantic_sample_seed": 2026121601,
+  "semantic_sample_ids": [
+    17,
+    22,
+    33,
+    36,
+    40,
+    54,
+    60,
+    72,
+    86,
+    92,
+    98,
+    103,
+    114,
+    115,
+    143,
+    145,
+    150,
+    153,
+    170,
+    179,
+    181,
+    193,
+    206,
+    207,
+    222,
+    252,
+    254,
+    263,
+    264,
+    265,
+    266,
+    268,
+    280,
+    287,
+    296,
+    308,
+    314,
+    318,
+    319,
+    335,
+    354,
+    364,
+    367,
+    375,
+    380,
+    387,
+    403,
+    409,
+    428,
+    445,
+    464,
+    466,
+    492,
+    518,
+    536,
+    544,
+    552,
+    560,
+    575,
+    603,
+    609,
+    639,
+    640,
+    643,
+    654,
+    655,
+    679,
+    713,
+    719,
+    722,
+    723,
+    724,
+    755,
+    767,
+    792,
+    804,
+    807,
+    811,
+    824,
+    825,
+    842,
+    853,
+    859,
+    862,
+    879,
+    880,
+    899,
+    903,
+    912,
+    914,
+    918,
+    921,
+    923,
+    931,
+    938,
+    946,
+    956,
+    977,
+    996,
+    1000
+  ],
+  "assets": {
+    "english": {
+      "manifest": "905b5fe2c0caec3fc090fcedb7291cfad0056198d0ed1315eb6c2a347fe90789",
+      "tokenizer": "35cae3cc7358b30b67406b94e5b1076ba466a5d3937f8e7986f4edf5d3a4a797",
+      "unigram": "e8589ff38f957ee667314d817d6687b62df5a9b2319a0c3711af8593f085d615",
+      "evaluation_only_flores": {
+        "path": "flores4_devtest_eng_Latn.jsonl",
+        "bytes": 157439,
+        "sha256": "095bf66189855daa66e271dc49bbc4bde6a41833cd4cf59c1047485bb80cf0fa",
+        "rows": 1012,
+        "texts": 1012,
+        "purpose": "own-language text/hash exclusion only; no pair IDs"
+      },
+      "mmap": {
+        "train": "1abc1a942a233e0903beaa6842fdb161c53ff5bb36ba25a999ce92b1787ce3da",
+        "valid": "1cd9f0f7bbec1e80e6f5179bdf7afc5a02dba2ff2806904f7098b050637996e0"
+      }
+    },
+    "german": {
+      "manifest": "7d19458299ae7d363713605543dfc2131df516fe37c80ecc777940ff9789e63f",
+      "tokenizer": "e65d5842ad69b4dd799ca34503f9fffcf9f35b053047ac45ebec7614d763f66e",
+      "unigram": "ac0af9df77f58d888630f8187e00ad5c99170563030bb2ba53106e6ab4f4c957",
+      "evaluation_only_flores": {
+        "path": "flores4_devtest_deu_Latn.jsonl",
+        "bytes": 181695,
+        "sha256": "8d8533319d365fe86da70ae1c7284e4262c6f3b3791eeb898f6ade29fef8e3e6",
+        "rows": 1012,
+        "texts": 1012,
+        "purpose": "own-language text/hash exclusion only; no pair IDs"
+      },
+      "mmap": {
+        "train": "84dd84669186de7aa28d6bb4e644f320e1ae90f5646f531f0c2d157c69fecb33",
+        "valid": "7c4b3c2560433f3d01339c393570dc2d9fa80a65c9d204eb705db23f37074e3b"
+      }
+    }
+  },
+  "command_first_pass": [
+    "python",
+    "-B",
+    "scripts/train_v51.py",
+    "--out",
+    "research/joint_full_20261216/training",
+    "--task",
+    "en_de",
+    "--train-language",
+    "both",
+    "--data-dir",
+    "research/scale_monolingual_20261214/lid_clean_v1/data",
+    "--data-format",
+    "mmap",
+    "--encoder-position",
+    "sinusoidal",
+    "--steps",
+    "781250",
+    "--stop-after",
+    "156250",
+    "--bs",
+    "64",
+    "--seed",
+    "42",
+    "--save-every",
+    "2500",
+    "--log-every",
+    "250",
+    "--eval-limit",
+    "256",
+    "--device",
+    "cuda",
+    "--precision",
+    "bf16",
+    "--no-fill-uninitialized-memory"
+  ],
+  "frozen_files": {
+    "scripts/train_v51.py": "adb3e3c45f9ed47a56b1fcc3631866ef8e237ca386a722312535ed338ee9a70f",
+    "slll/model_v51.py": "0d9727343e11c6ca8496c7ec02e48a15ee6e25267491381257503eefa85ee0fe",
+    "slll/checkpoint.py": "72a5428d7e1c87dea16c6bf4de4410c6127ec8539fe428c586046a5d9a23fc15",
+    "slll/token_dataset.py": "957f2122438733a30be9d6c5f3ebe2d353bfa82bd36fa0d5175f533ad7dba9fc",
+    "research/evaluate_scale_mlm.py": "20c27c91acdbfcdd519c451059f239daa4f7aab496bfdb4c9cb934a3f80abbc5",
+    "research/evaluate_monolingual_grammar.py": "2d568c0b126fdd26010a3f4a514b4648121c02a70b5903c9e795391594976107",
+    "research/evaluate_scale_denoising.py": "cd997fd4291977f78c3dcb9f36e8bd154be9364efb00ba5b3dd929f46bcdb0f5",
+    "research/evaluate_original_generation.py": "495a929933747c28e22cca136cb0ee6a8429c3da8fb72065affd67b5f4293acf",
+    "research/joint_full_20261216/inspect_clean_metrics.py": "0270bad8fa69a14aec49ed9d036b2b949a501267d36d4d3a04b06c484fbb69a9",
+    "research/joint_full_20261216/finalize_generation_review.py": "26efde682c12e37460eec024bf715f0b95e4c002c577b272cfa01fb57732a0b5",
+    "research/scale_monolingual_20261214/evaluation/split_manifest.json": "ea54724e572ba29e9a527247bea759a4c5bae7a740b536c3f82a65dda78527c1",
+    "research/scale_monolingual_20261214/capability_protocol_v1.json": "e506d0e2810f031135c69ee766948c40d29370f396549679935ab00cc5b390da"
+  },
+  "dev_by_pass": [
+    {
+      "checkpoint_sha256": "9a709866d56a2a134edd61a56e7f18896bcc3e58e73a52c4e6709bebf23278ea",
+      "step": 156250,
+      "split": "dev",
+      "measures": {
+        "english": {
+          "MLM_top1": 0.24400778394798045,
+          "MLM_CE": 4.564586918270845,
+          "grammar_macro": 0.6354477611940299,
+          "grammar_checks": {
+            "coverage": true,
+            "macro_accuracy": false,
+            "phenomena_above_chance": true,
+            "macro_CI_above_chance": true,
+            "paired_macro_CI_positive": true,
+            "equal_length_macro_CI_above_chance_when_n_ge_100": true
+          },
+          "numeric_pass": false,
+          "generation_pass": null
+        },
+        "german": {
+          "MLM_top1": 0.23920109037534074,
+          "MLM_CE": 4.538252949057114,
+          "grammar_macro": 0.7214285714285714,
+          "grammar_checks": {
+            "coverage": true,
+            "macro_accuracy": true,
+            "phenomena_above_chance": true,
+            "macro_CI_above_chance": true,
+            "paired_macro_CI_positive": true,
+            "equal_length_macro_CI_above_chance_when_n_ge_100": true
+          },
+          "numeric_pass": true,
+          "generation_pass": null
+        }
+      },
+      "decision": "fail"
+    },
+    {
+      "checkpoint_sha256": "6c11aa1f8fe2cc831d2c8eb885b82cb518e34e975dea8f06c8dc577b0bd61169",
+      "step": 312500,
+      "split": "dev",
+      "measures": {
+        "english": {
+          "MLM_top1": 0.27025487683326216,
+          "MLM_CE": 4.298377048795536,
+          "grammar_macro": 0.6496268656716419,
+          "grammar_checks": {
+            "coverage": true,
+            "macro_accuracy": false,
+            "phenomena_above_chance": true,
+            "macro_CI_above_chance": true,
+            "paired_macro_CI_positive": true,
+            "equal_length_macro_CI_above_chance_when_n_ge_100": true
+          },
+          "numeric_pass": false,
+          "generation_pass": null
+        },
+        "german": {
+          "MLM_top1": 0.2765778989305934,
+          "MLM_CE": 4.207297213236806,
+          "grammar_macro": 0.8357142857142856,
+          "grammar_checks": {
+            "coverage": true,
+            "macro_accuracy": true,
+            "phenomena_above_chance": true,
+            "macro_CI_above_chance": true,
+            "paired_macro_CI_positive": true,
+            "equal_length_macro_CI_above_chance_when_n_ge_100": true
+          },
+          "numeric_pass": true,
+          "generation_pass": null
+        }
+      },
+      "decision": "fail"
+    },
+    {
+      "checkpoint_sha256": "284042270ed20b825c0d93ebdda22c1e3ff9fef270b480e1d0e66ca05a92befa",
+      "step": 468750,
+      "split": "dev",
+      "measures": {
+        "english": {
+          "MLM_top1": 0.28767383359438037,
+          "MLM_CE": 4.153666113322647,
+          "grammar_macro": 0.6645522388059701,
+          "grammar_checks": {
+            "coverage": true,
+            "macro_accuracy": true,
+            "phenomena_above_chance": true,
+            "macro_CI_above_chance": true,
+            "paired_macro_CI_positive": true,
+            "equal_length_macro_CI_above_chance_when_n_ge_100": true
+          },
+          "numeric_pass": true,
+          "generation_pass": false,
+          "generation": {
+            "normal": {
+              "rows": 32,
+              "coherent_grammatical_count": 20,
+              "coherent_grammatical_fraction": 0.625,
+              "visible_facts_preserved_count": 26,
+              "visible_facts_preserved_fraction": 0.8125,
+              "loop_or_unfinished_count": 0,
+              "loop_or_unfinished_fraction": 0.0,
+              "checks": {
+                "coherence": false,
+                "visible_fidelity": false,
+                "termination": true
+              },
+              "pass": false
+            },
+            "shared": {
+              "rows": 32,
+              "coherent_grammatical_count": 18,
+              "coherent_grammatical_fraction": 0.5625,
+              "visible_facts_preserved_count": 25,
+              "visible_facts_preserved_fraction": 0.78125,
+              "loop_or_unfinished_count": 0,
+              "loop_or_unfinished_fraction": 0.0,
+              "checks": {
+                "coherence": false,
+                "visible_fidelity": false,
+                "termination": true
+              },
+              "pass": false
+            }
+          }
+        },
+        "german": {
+          "MLM_top1": 0.29775634304885723,
+          "MLM_CE": 4.031779721657767,
+          "grammar_macro": 0.85,
+          "grammar_checks": {
+            "coverage": true,
+            "macro_accuracy": true,
+            "phenomena_above_chance": true,
+            "macro_CI_above_chance": true,
+            "paired_macro_CI_positive": true,
+            "equal_length_macro_CI_above_chance_when_n_ge_100": true
+          },
+          "numeric_pass": true,
+          "generation_pass": false,
+          "generation": {
+            "normal": {
+              "rows": 32,
+              "coherent_grammatical_count": 20,
+              "coherent_grammatical_fraction": 0.625,
+              "visible_facts_preserved_count": 24,
+              "visible_facts_preserved_fraction": 0.75,
+              "loop_or_unfinished_count": 0,
+              "loop_or_unfinished_fraction": 0.0,
+              "checks": {
+                "coherence": false,
+                "visible_fidelity": false,
+                "termination": true
+              },
+              "pass": false
+            },
+            "shared": {
+              "rows": 32,
+              "coherent_grammatical_count": 17,
+              "coherent_grammatical_fraction": 0.53125,
+              "visible_facts_preserved_count": 22,
+              "visible_facts_preserved_fraction": 0.6875,
+              "loop_or_unfinished_count": 0,
+              "loop_or_unfinished_fraction": 0.0,
+              "checks": {
+                "coherence": false,
+                "visible_fidelity": false,
+                "termination": true
+              },
+              "pass": false
+            }
+          }
+        }
+      },
+      "decision": "fail"
+    },
+    {
+      "checkpoint_sha256": "0ebcbc02a250cda6508aff528952a9cc4848dcb4092bf469aa248d34bad25785",
+      "step": 625000,
+      "split": "dev",
+      "measures": {
+        "english": {
+          "MLM_top1": 0.2957900232569177,
+          "MLM_CE": 4.068357333777359,
+          "grammar_macro": 0.6682835820895523,
+          "grammar_checks": {
+            "coverage": true,
+            "macro_accuracy": true,
+            "phenomena_above_chance": true,
+            "macro_CI_above_chance": true,
+            "paired_macro_CI_positive": true,
+            "equal_length_macro_CI_above_chance_when_n_ge_100": true
+          },
+          "numeric_pass": true,
+          "generation_pass": false,
+          "generation": {
+            "normal": {
+              "rows": 32,
+              "coherent_grammatical_count": 21,
+              "coherent_grammatical_fraction": 0.65625,
+              "visible_facts_preserved_count": 26,
+              "visible_facts_preserved_fraction": 0.8125,
+              "loop_or_unfinished_count": 0,
+              "loop_or_unfinished_fraction": 0.0,
+              "checks": {
+                "coherence": false,
+                "visible_fidelity": false,
+                "termination": true
+              },
+              "pass": false
+            },
+            "shared": {
+              "rows": 32,
+              "coherent_grammatical_count": 17,
+              "coherent_grammatical_fraction": 0.53125,
+              "visible_facts_preserved_count": 26,
+              "visible_facts_preserved_fraction": 0.8125,
+              "loop_or_unfinished_count": 0,
+              "loop_or_unfinished_fraction": 0.0,
+              "checks": {
+                "coherence": false,
+                "visible_fidelity": false,
+                "termination": true
+              },
+              "pass": false
+            }
+          }
+        },
+        "german": {
+          "MLM_top1": 0.3122247850702453,
+          "MLM_CE": 3.927927647782651,
+          "grammar_macro": 0.9000000000000001,
+          "grammar_checks": {
+            "coverage": true,
+            "macro_accuracy": true,
+            "phenomena_above_chance": true,
+            "macro_CI_above_chance": true,
+            "paired_macro_CI_positive": true,
+            "equal_length_macro_CI_above_chance_when_n_ge_100": true
+          },
+          "numeric_pass": true,
+          "generation_pass": false,
+          "generation": {
+            "normal": {
+              "rows": 32,
+              "coherent_grammatical_count": 18,
+              "coherent_grammatical_fraction": 0.5625,
+              "visible_facts_preserved_count": 22,
+              "visible_facts_preserved_fraction": 0.6875,
+              "loop_or_unfinished_count": 0,
+              "loop_or_unfinished_fraction": 0.0,
+              "checks": {
+                "coherence": false,
+                "visible_fidelity": false,
+                "termination": true
+              },
+              "pass": false
+            },
+            "shared": {
+              "rows": 32,
+              "coherent_grammatical_count": 16,
+              "coherent_grammatical_fraction": 0.5,
+              "visible_facts_preserved_count": 21,
+              "visible_facts_preserved_fraction": 0.65625,
+              "loop_or_unfinished_count": 0,
+              "loop_or_unfinished_fraction": 0.0,
+              "checks": {
+                "coherence": false,
+                "visible_fidelity": false,
+                "termination": true
+              },
+              "pass": false
+            }
+          }
+        }
+      },
+      "decision": "fail"
+    }
+  ]
+}

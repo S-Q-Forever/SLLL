@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "frozen_before_new_corpus_training": true,
+  "scope": "Project-internal evidence gate for basic contextual prediction, grammatical preference and sentence restoration in each language. Not a universal definition of language ability or proof of translation.",
+  "constraints": "Original V51, authorized sinusoidal encoder positions, original losses/optimizer/routing; separate monolingual corpus and tokenizer. Benchmarks and frequency baselines are evaluation-only.",
+  "data_gate": {
+    "unique_training_sentences_per_language": 10000000,
+    "minimum_whitespace_word_estimate_per_language": 100000000,
+    "identity_and_split_audits_pass": true,
+    "counts_do_not_imply_actual_model_exposure": true,
+    "language_purity": "Provider labels and original Latin-script filtering; residual same-script foreign quotations or translated news cannot be completely ruled out. No external pretrained language classifier."
+  },
+  "development_and_holdout": {
+    "news": "5,000 valid rows for development; 5,000 distinct document-separated test rows used for the final candidate only. Original source-rank order, no result-based resampling.",
+    "grammar": "Pinned BLiMP/CLAMS source commits. Independently frozen 20 pairs per phenomenon for development and 50 different pairs per phenomenon for final evaluation. All benchmark strings excluded from training documents before BPE fitting.",
+    "generation": "First 32 valid rows at development milestones; first 100 test rows for final evaluation. Same original masks per row and both normal/shared routes.",
+    "adaptation": "Development may diagnose implementation or authorized hyperparameters. Final holdout is not used to select a retry; if further iteration follows final inspection it becomes consumed evidence and needs a new holdout."
+  },
+  "mlm_gate": {
+    "evaluation": "Native original encoder-to-MLM head; original mk with independent 20261214 + zero-based row index; BOS/EOS and padding are not targets; no decoder or correct prefix.",
+    "controls": ["same-config seed-42 random initialization", "own-training add-one content-token unigram", "same masked inputs with only visible content tokens deterministically permuted"],
+    "maximum_trained_CE_divided_by_unigram_CE": 0.8,
+    "minimum_shuffled_CE_minus_normal_CE_nats_per_target": 0.1,
+    "uncertainty": "Paired document bootstrap where source_group_id exists, otherwise explicitly row bootstrap; 2,000 replicates, seed 2026121409, 95% intervals. Lower bound of unigram-minus-model and shuffled-minus-normal CE differences must both exceed zero.",
+    "report": "CE/PPL/top-1/top-5/actual targets; per-row observations and frequency/length strata where implemented. New and old tokenizers are not directly CE-comparable."
+  },
+  "grammar_gate": {
+    "scoring": "Original MLM pseudo-log-likelihood with word-l2r masks; current and right-hand subwords within a frozen Unicode word/punctuation span are masked. Sum PLL is primary; token-length-matched stratum is separate. This is a diagnostic score, not a true sentence likelihood.",
+    "tie_tolerance": 1e-8,
+    "tie_credit": 0.5,
+    "minimum_requested_pair_coverage": 0.95,
+    "minimum_phenomenon_macro_accuracy": 0.65,
+    "minimum_fraction_of_phenomena_above_0_5": 0.6666666666666666,
+    "uncertainty": "Report 95% macro intervals with phenomenon/template-aware resampling; overall lower bound must exceed 0.5 and paired model-minus-own-unigram lower bound must exceed zero. If an equal-BPE-length stratum has at least 100 pairs, its interval lower bound must also exceed 0.5.",
+    "interpretation": "EN BLiMP covers multiple phenomena. DE CLAMS covers a narrower agreement slice and passing it must not be described as comprehensive German grammar. Thresholds are this project's advance decision rules, not published universal requirements."
+  },
+  "generation_gate": {
+    "inputs": "Original mk masks only; encoder gets masked source, decoder starts with BOS alone; greedy original decoder, no post-editing, dictionary, reranking or reference-based prefix.",
+    "max_new_tokens": 255,
+    "routes": ["normal", "shared"],
+    "minimum_coherent_grammatical_fraction_each_route": 0.8,
+    "minimum_visible_fact_preservation_fraction_each_route": 0.9,
+    "maximum_loop_or_unfinished_fraction_each_route": 0.05,
+    "review_rubric": "Frozen model-assisted qualitative review: a coherent sentence without severe grammar failure; preservation of all unmasked participants, polarity, quantities and relations that remain visible; plausible masked names/details need not match a uniquely unknowable reference. Record explicit reasons per item and do not describe this as human annotation or external independent certification.",
+    "auxiliary": "Clean free reconstruction is a route/copy health check only and cannot substitute for the three capability gates. Prefix continuation is exploratory because it is not the original training task."
+  },
+  "promotion": "Only promote a language after data, MLM, grammar and generation gates pass. Joint training requires adequate monolingual evidence for both languages. If the eight-hour GPU allowance ends first, preserve the exact checkpoint/schedule and report unresolved gates. Never replace generation with sentence retrieval.",
+  "literature_basis": {
+    "BabyLM": "https://aclanthology.org/2023.conll-babylm.1/ supports explicit 10M/100M word budgets, repeated exposure accounting and grammaticality evaluation; it does not specify a 10M sentence minimum.",
+    "Chinchilla": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/c1e2faff6f588870935f114ebe04a3e5-Abstract.html supports tracking parameters, compute and actual token exposure; no fixed-ratio capability guarantee is imported into V51.",
+    "PLL_word_l2r": "https://aclanthology.org/2023.acl-short.80/ motivates masking within-word right subwords at evaluation."
+  }
+}

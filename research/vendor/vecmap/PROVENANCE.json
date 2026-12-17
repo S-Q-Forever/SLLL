@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/artetxem/vecmap",
+  "license": "GPL-3.0-or-later",
+  "retrieved_utc": "2026-12-14",
+  "files": [
+    {
+      "file": "map_embeddings.py",
+      "git_blob_sha": "4882504fa76944b82b3e07eda52447cf389d3b9e",
+      "source_url": "https://github.com/artetxem/vecmap/blob/master/map_embeddings.py",
+      "local_sha256": "93245d6c8762d0a60176bebdb8ea7f5d00dc75e875505d45cc2ec7b349344c9e"
+    },
+    {
+      "file": "embeddings.py",
+      "git_blob_sha": "9a407a54d1d715931b7f49237095acf8fbcc81d5",
+      "source_url": "https://github.com/artetxem/vecmap/blob/master/embeddings.py",
+      "local_sha256": "b167d4e37ef60d274322cb8df6f9198c9136e11c5f7f745f8ff60a99f445877d"
+    },
+    {
+      "file": "cupy_utils.py",
+      "git_blob_sha": "a0240d993e8d85394d61ee144354b3ac2996262b",
+      "source_url": "https://github.com/artetxem/vecmap/blob/master/cupy_utils.py",
+      "local_sha256": "63ef1ec18eb42f20b57ed5248edd08df6d5ff90d5b083eb7f168e8b80a073ef3"
+    },
+    {
+      "file": "LICENSE.txt",
+      "git_blob_sha": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+      "source_url": "https://github.com/artetxem/vecmap/blob/master/LICENSE.txt",
+      "local_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+    }
+  ],
+  "local_modifications": [
+    "Each fetched file has one additional trailing newline from the local file writer; no algorithm or dependency compatibility changes."
+  ],
+  "note": "Official source used as a subprocess. Input embeddings and vocabulary size differ from the ACL 2018 experiments; this is not a reproduction of their published scores."
+}

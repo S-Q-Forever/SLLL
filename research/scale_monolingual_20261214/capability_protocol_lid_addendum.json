@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-15T03:13:52.325484+00:00",
+  "original_protocol": "capability_protocol_v1.json",
+  "original_protocol_sha256": "e506d0e2810f031135c69ee766948c40d29370f396549679935ab00cc5b390da",
+  "superseded_statement": "data_gate.language_purity: No external pretrained language classifier.",
+  "reason": "Subsequent explicit user authorization for local corpus cleaning only.",
+  "replacement": "Frozen document and sentence fastText language filters plus fixed qualitative samples; no global purity guarantee.",
+  "all_model_and_capability_gates_unchanged": true,
+  "filter_policy": "D:\\SLLL_V51\\research\\scale_monolingual_20261214\\lid_clean_v1\\filter_policy.json",
+  "filter_policy_sha256": "067286559a4fb255cc0340a6d96b7dddbb7661be991d9c58dc08f43e0e924005",
+  "no_V51_external_pretrained_initialization": true,
+  "no_GPU_allowance_reset": true
+}
